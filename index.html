@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AtlasAI — Automated Investing Assistant</title>
+  <meta name="description" content="A professional landing page for an AI investing assistant. Educational, transparent, and modern." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg2:#0f1b33;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --muted2: rgba(255,255,255,.52);
+
+      --accent:#4fd1c5;
+      --accent2:#7c5cff;
+      --good:#58f2a5;
+      --warn:#ffd36a;
+
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+      --r: 18px;
+
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 15% 12%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 520px at 85% 70%, rgba(79,209,197,.18), transparent 62%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none }
+    .wrap{ max-width:1120px; margin:0 auto; padding: 22px 18px 90px; position:relative; }
+
+    /* Subtle grid */
+    .fx{
+      position:fixed; inset:0; pointer-events:none; opacity:.10;
+      background:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 0 60%, transparent 78%);
+    }
+
+    /* Top nav */
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding: 10px 0 6px;
+    }
+    .brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(79,209,197,.95), rgba(124,92,255,.95));
+      box-shadow: 0 0 26px rgba(124,92,255,.22);
+    }
+    .brand .name{
+      font-weight:800; letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .brand .tag{
+      font-size:12px; color:var(--muted); margin-top:2px; font-family:var(--mono);
+      letter-spacing:.05em;
+    }
+    .navlinks{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .navlinks a{
+      font-size:13px; color:var(--muted); padding:8px 10px; border-radius:12px;
+    }
+    .navlinks a:hover{ background: rgba(255,255,255,.06); color:var(--text); }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 750;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      cursor:pointer;
+    }
+    .btn:hover{ background: rgba(255,255,255,.09) }
+    .btn:active{ transform: translateY(1px) scale(.99) }
+
+    .btn.primary{
+      border-color: rgba(79,209,197,.35);
+      background: linear-gradient(135deg, rgba(79,209,197,.18), rgba(124,92,255,.18));
+      box-shadow: 0 0 26px rgba(79,209,197,.10);
+      position:relative; overflow:hidden;
+    }
+    .btn.primary::after{
+      content:"";
+      position:absolute; inset:-40px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      transform: translateX(-60%);
+      animation: sheen 1.8s linear infinite;
+      opacity:.8;
+    }
+    @keyframes sheen{ to{ transform: translateX(60%); } }
+
+    /* Hero */
+    .hero{
+      margin-top: 20px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){ .hero{ grid-template-columns:1fr; } }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      overflow:hidden;
+    }
+    .heroLeft{ padding: 26px 20px 22px; position:relative; }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.78);
+      font-size:12px;
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:99px;
+      background: var(--good);
+      box-shadow: 0 0 14px rgba(88,242,165,.55);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse{ 0%,100%{ transform:scale(1); opacity:.8 } 50%{ transform:scale(1.18); opacity:1 } }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .grad{
+      background: linear-gradient(90deg, rgba(79,209,197,.95), rgba(124,92,255,.95));
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent;
+      text-shadow: 0 0 22px rgba(79,209,197,.12);
+    }
+    .lead{
+      margin:0;
+      color: var(--muted);
+      line-height:1.65;
+      max-width: 62ch;
+      font-size: 15px;
+    }
+    .heroCtas{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 16px;
+      align-items:center;
+    }
+    .fineprint{
+      margin-top: 12px;
+      color: var(--muted2);
+      font-size: 12px;
+      line-height: 1.55;
+      font-family: var(--mono);
+    }
+
+    /* Right preview panel */
+    .heroRight{ padding: 18px; display:flex; flex-direction:column; gap:12px; }
+    .panelTitle{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-family: var(--mono);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255,255,255,.78);
+    }
+    .chip{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      font-family: var(--mono);
+      letter-spacing:.06em;
+    }
+    .mock{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      background: rgba(0,0,0,.18);
+      padding: 14px;
+      min-height: 250px;
+      position:relative;
+      overflow:hidden;
+    }
+    .mock .row{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 10px;
+    }
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+    .bar i{
+      display:block; height:100%;
+      width: 62%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(79,209,197,.95), rgba(124,92,255,.95));
+      animation: fill 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes fill{ from{ width:38% } to{ width:78% } }
+    .log{
+      margin-top: 12px;
+      white-space: pre;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,.70);
+      line-height: 1.65;
+    }
+    .glowline{
+      position:absolute; inset:auto -20% 20px -20%;
+      height:2px;
+      background: linear-gradient(90deg, transparent, rgba(79,209,197,.35), transparent);
+      opacity:.55;
+      filter: blur(.2px);
+      animation: sweep 3.8s ease-in-out infinite;
+      transform: rotate(-6deg);
+    }
+    @keyframes sweep{ 0%,100%{ transform:translateX(-8%) rotate(-6deg); opacity:.25 } 50%{ transform:translateX(8%) rotate(-6deg); opacity:.65 } }
+
+    /* Sections */
+    section{ margin-top: 18px; }
+    .sec{
+      padding: 18px;
+    }
+    .sec h2{
+      margin:0 0 10px;
+      font-size: 18px;
+      letter-spacing: .02em;
+    }
+    .sec p{ margin:0; color:var(--muted); line-height:1.65; }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px){ .grid3{ grid-template-columns:1fr; } }
+
+    .feature{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .feature .t{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:800;
+      margin-bottom: 6px;
+    }
+    .feature .d{ color:var(--muted); line-height:1.6; font-size: 14px; }
+    .badge{
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.78);
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px){ .steps{ grid-template-columns:1fr; } }
+    .step{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .step .n{
+      font-family: var(--mono);
+      font-weight: 900;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+    }
+    .step h3{
+      margin: 8px 0 6px;
+      font-size: 16px;
+    }
+    .step p{ margin:0; color:var(--muted); line-height:1.65; font-size:14px; }
+
+    /* Pricing */
+    .pricing{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px){ .pricing{ grid-template-columns:1fr; } }
+    .price{
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .price .plan{
+      font-weight: 900;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .price .amt{
+      font-size: 28px;
+      font-weight: 900;
+      margin: 10px 0 6px;
+    }
+    .price ul{
+      margin: 10px 0 0;
+      padding-left: 16px;
+      color: var(--muted);
+      line-height:1.65;
+      font-size: 14px;
+    }
+
+    /* FAQ */
+    details{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    details + details{ margin-top: 10px; }
+    summary{
+      cursor:pointer;
+      font-weight: 850;
+      outline:none;
+    }
+    details p{ margin: 10px 0 0; color: var(--muted); line-height:1.65; }
+
+    /* Footer */
+    footer{
+      margin-top: 18px;
+      padding: 16px 0 0;
+      color: var(--muted2);
+      font-size: 12px;
+      line-height: 1.6;
+      font-family: var(--mono);
+    }
+    .footerRow{
+      display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+
+    /* Tiny toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:16px;
+      transform:translateX(-50%);
+      background: rgba(0,0,0,.62);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      z-index:99;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.on{ opacity:1; transform:translateX(-50%) translateY(-4px); }
+  </style>
+</head>
+
+<body>
+  <!-- EDIT THESE -->
+  <script>
+    const PRODUCT_NAME = "AtlasAI";
+    const PRODUCT_TAGLINE = "An AI investing assistant built for clarity, controls, and education.";
+    const PRIMARY_CTA_TEXT = "Join the waitlist";
+    const PRIMARY_CTA_LINK = "#waitlist";
+    const SECONDARY_CTA_TEXT = "See how it works";
+    const SECONDARY_CTA_LINK = "#how";
+
+    const CONTACT_EMAIL = "hello@example.com"; // change this
+  </script>
+
+  <div class="fx" aria-hidden="true"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="wrap">
+    <!-- NAV -->
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div style="min-width:0">
+          <div class="name" id="brandName">AtlasAI</div>
+          <div class="tag" id="brandTag">Automated Investing Assistant</div>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn primary" id="navCta" href="#waitlist">Join the waitlist</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="card heroLeft">
+        <div class="kicker"><span class="dot"></span><span>Transparent • Risk-aware • User-controlled</span></div>
+
+        <h1>
+          Invest with an <span class="grad">AI assistant</span><br/>
+          that prioritizes controls — not hype.
+        </h1>
+
+        <p class="lead" id="heroLead">
+          AtlasAI helps you build a rules-based investing plan, monitor risk, and execute with guardrails.
+          Designed for education and clarity — you stay in control.
+        </p>
+
+        <div class="heroCtas">
+          <a class="btn primary" id="primaryCta" href="#waitlist">Join the waitlist</a>
+          <a class="btn" id="secondaryCta" href="#how">See how it works</a>
+          <button class="btn" id="copyEmail">Contact</button>
+        </div>
+
+        <div class="fineprint">
+          Important: This site describes a concept/product. Nothing here is financial advice, a guarantee of returns, or a solicitation.
+          Investing involves risk and you can lose money.
+        </div>
+      </div>
+
+      <div class="card heroRight">
+        <div class="panelTitle">
+          <span>Live preview</span>
+          <span class="chip">DEMO UI</span>
+        </div>
+
+        <div class="mock">
+          <div class="row">
+            <span>Risk posture</span>
+            <span style="color:rgba(255,211,106,.95)">Balanced</span>
+          </div>
+          <div class="bar"><i></i></div>
+
+          <div class="log" id="demoLog"></div>
+          <div class="glowline" aria-hidden="true"></div>
+        </div>
+
+        <div class="sec" style="padding:0">
+          <p style="margin:0; color:var(--muted); line-height:1.65; font-size:14px;">
+            A clean assistant experience: define constraints, get a plan, review actions, and execute with safeguards.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features" class="card sec">
+      <h2>Built like a product you can trust</h2>
+      <p>Professional UX, clear constraints, and explainable decisions. The goal is simple: help you invest with discipline.</p>
+
+      <div class="grid3">
+        <div class="feature">
+          <div class="t">Guardrails <span class="badge">Controls</span></div>
+          <div class="d">Set limits for position size, max drawdown alerts, diversification targets, and risk posture.</div>
+        </div>
+
+        <div class="feature">
+          <div class="t">Explainable actions <span class="badge">Clarity</span></div>
+          <div class="d">Every suggested move includes a plain-language rationale and what risks it addresses.</div>
+        </div>
+
+        <div class="feature">
+          <div class="t">Review before execute <span class="badge">User-first</span></div>
+          <div class="d">Nothing happens “silently.” You approve recommendations before any execution.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="card sec">
+      <h2>How it works</h2>
+      <p>A simple, responsible workflow that keeps you in control from start to finish.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">Step 01</div>
+          <h3>Set your rules</h3>
+          <p>Choose your risk posture, time horizon, watchlist, and constraints (like max position size).</p>
+        </div>
+
+        <div class="step">
+          <div class="n">Step 02</div>
+          <h3>Get a plan</h3>
+          <p>AtlasAI proposes a rules-based plan and explains why each action fits your constraints.</p>
+        </div>
+
+        <div class="step">
+          <div class="n">Step 03</div>
+          <h3>Approve & monitor</h3>
+          <p>You approve actions. The system monitors and notifies you when risk or conditions change.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; color:var(--muted2); font-size:12px; line-height:1.6; font-family:var(--mono);">
+        Note: If you plan to offer real trading/execution, you’ll need proper compliance, disclosures, and possibly licensing.
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="card sec">
+      <h2>Simple pricing</h2>
+      <p>Start free. Upgrade when you want more automation and analysis.</p>
+
+      <div class="pricing">
+        <div class="price">
+          <div class="plan">Starter <span class="badge">Free</span></div>
+          <div class="amt">$0</div>
+          <div style="color:var(--muted); font-size:14px; line-height:1.6;">Basic planning + alerts.</div>
+          <ul>
+            <li>Rules + watchlist setup</li>
+            <li>Market & risk notifications</li>
+            <li>Education-first suggestions</li>
+          </ul>
+        </div>
+
+        <div class="price" style="border-color: rgba(79,209,197,.30);">
+          <div class="plan">Pro <span class="badge">Most popular</span></div>
+          <div class="amt">$19<span style="font-size:14px; color:var(--muted)">/mo</span></div>
+          <div style="color:var(--muted); font-size:14px; line-height:1.6;">Deeper insights + workflow tools.</div>
+          <ul>
+            <li>Portfolio analysis</li>
+            <li>Constraint-based recommendations</li>
+            <li>Approval workflow & history</li>
+          </ul>
+        </div>
+
+        <div class="price">
+          <div class="plan">Teams <span class="badge">Coming soon</span></div>
+          <div class="amt">$—</div>
+          <div style="color:var(--muted); font-size:14px; line-height:1.6;">Shared dashboards and audit trails.</div>
+          <ul>
+            <li>Multi-user access</li>
+            <li>Permissions & approvals</li>
+            <li>Exportable reports</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section id="waitlist" class="card sec">
+      <h2>Join the waitlist</h2>
+      <p>Drop an email and we’ll send you a short update when the next build is live.</p>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <input id="email" type="email" placeholder="you@example.com"
+          style="flex:1; min-width:240px; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.14);
+                 background: rgba(0,0,0,.18); color: var(--text); outline:none;" />
+        <button class="btn primary" id="joinBtn" type="button">Join</button>
+        <button class="btn" id="demoBtn" type="button">Request demo</button>
+      </div>
+
+      <div style="margin-top:10px; color:var(--muted2); font-size:12px; line-height:1.6; font-family:var(--mono);">
+        By joining, you agree to receive product updates. You can unsubscribe anytime.
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card sec">
+      <h2>FAQ</h2>
+
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p>No. The platform is intended for education and decision support. Always do your own research and consider a licensed professional if needed.</p>
+      </details>
+
+      <details>
+        <summary>Does it guarantee returns?</summary>
+        <p>No. There are no guarantees in investing. Markets are volatile and you can lose money.</p>
+      </details>
+
+      <details>
+        <summary>Does it trade automatically?</summary>
+        <p>By default, the workflow is “review then approve.” If you add execution features later, build them with proper risk controls and compliance.</p>
+      </details>
+
+      <details>
+        <summary>What’s the main value?</summary>
+        <p>Guardrails + clarity. A system that helps you invest with discipline instead of emotion.</p>
+      </details>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footerRow">
+        <div>
+          <div style="font-weight:900; color:rgba(255,255,255,.82)"><span id="fName">AtlasAI</span></div>
+          <div style="margin-top:6px;">
+            <span style="color:var(--muted2)">Contact:</span>
+            <a id="emailLink" href="#" style="color:rgba(255,255,255,.75); text-decoration:underline;">hello@example.com</a>
+          </div>
+        </div>
+
+        <div style="max-width: 520px;">
+          <div style="color:rgba(255,255,255,.78); font-weight:900; margin-bottom:6px;">Disclosure</div>
+          <div>
+            This website is for informational purposes only and does not constitute investment advice, an offer, or solicitation.
+            Investing involves risk, including loss of principal.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const el = (id)=>document.getElementById(id);
+    const toast = el("toast");
+
+    function toastMsg(msg){
+      toast.textContent = msg;
+      toast.classList.add("on");
+      setTimeout(()=>toast.classList.remove("on"), 1400);
+    }
+
+    // Apply config
+    el("brandName").textContent = PRODUCT_NAME;
+    el("brandTag").textContent = "AI Investing Assistant";
+    el("heroLead").textContent = PRODUCT_TAGLINE;
+    el("navCta").textContent = PRIMARY_CTA_TEXT;
+    el("navCta").href = PRIMARY_CTA_LINK;
+    el("primaryCta").textContent = PRIMARY_CTA_TEXT;
+    el("primaryCta").href = PRIMARY_CTA_LINK;
+    el("secondaryCta").textContent = SECONDARY_CTA_TEXT;
+    el("secondaryCta").href = SECONDARY_CTA_LINK;
+    el("fName").textContent = PRODUCT_NAME;
+
+    const emailHref = "mailto:" + CONTACT_EMAIL;
+    el("emailLink").textContent = CONTACT_EMAIL;
+    el("emailLink").href = emailHref;
+
+    // Demo log animation (just UI flair)
+    const demoLog = el("demoLog");
+    const lines = [
+      "[OK] Constraints loaded: Max position 5%",
+      "[OK] Risk posture: Balanced",
+      "[INFO] Generating plan…",
+      "[OK] Diversification check passed",
+      "[INFO] Suggestion ready for review",
+      "[OK] Awaiting user approval"
+    ];
+    let idx = 0;
+    function tick(){
+      const now = new Date();
+      const t = now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+      demoLog.textContent = `${t} ${lines[idx]}\n` + (demoLog.textContent.split("\n").slice(0,5).join("\n"));
+      idx = (idx + 1) % lines.length;
+    }
+    tick();
+    setInterval(tick, 1200);
+
+    // Buttons
+    el("copyEmail").addEventListener("click", async ()=>{
+      try{
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+        toastMsg("Email copied ✅");
+      }catch(e){
+        toastMsg("Copy blocked — use the footer link.");
+      }
+    });
+
+    el("joinBtn").addEventListener("click", ()=>{
+      const v = (el("email").value || "").trim();
+      if(!v || !v.includes("@")) return toastMsg("Enter a valid email.");
+      toastMsg("You’re on the list ✅");
+      el("email").value = "";
+    });
+
+    el("demoBtn").addEventListener("click", ()=>{
+      window.location.href = emailHref + "?subject=" + encodeURIComponent(PRODUCT_NAME + " demo request") +
+        "&body=" + encodeURIComponent("Hi,\n\nI’d like a demo of " + PRODUCT_NAME + ".\n\nThanks!");
+    });
+  </script>
+</body>
+</html>
